@@ -1,0 +1,54 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from textblob import TextBlob
+
+# ------------------------------------------
+# 1. Sample Social Media Dataset
+# ------------------------------------------
+data = {
+    "comment": [
+        "I love this product! It is amazing.",
+        "Worst service ever. Very disappointed.",
+        "The quality is okay, not great.",
+        "Absolutely fantastic experience!",
+        "Not worth the money.",
+        "Customer support was very helpful.",
+        "I hate the new update.",
+        "Pretty good overall.",
+        "Terrible packaging and late delivery.",
+        "Excellent brand and great value!"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+# ------------------------------------------
+# 2. Perform Sentiment Analysis
+# ------------------------------------------
+def get_sentiment(text):
+    polarity = TextBlob(text).sentiment.polarity
+    if polarity > 0:
+        return "Positive"
+    elif polarity < 0:
+        return "Negative"
+    else:
+        return "Neutral"
+
+df["Sentiment"] = df["comment"].apply(get_sentiment)
+
+# ------------------------------------------
+# 3. Sentiment Distribution
+# ------------------------------------------
+sentiment_counts = df["Sentiment"].value_counts()
+
+plt.figure()
+plt.bar(sentiment_counts.index, sentiment_counts.values)
+plt.title("Sentiment Distribution")
+plt.xlabel("Sentiment")
+plt.ylabel("Number of Comments")
+plt.show()
+
+# ------------------------------------------
+# 4. Display Results
+# ------------------------------------------
+print(df)
